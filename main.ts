@@ -7,8 +7,10 @@ const review =
   "Every new leaf, you photograph. Every dead one, you blame on the cat. We don't have a cat.";
 
 const limit = 199;
-if ([...review].length > limit || review.trim() === "") {
-  throw new Error(`review must be 1-${limit} characters`);
+// The judge reads exactly one line: no line breaks, no padding, 1 to 199 characters.
+const chars = [...review].length;
+if (chars > limit || review.trim() !== review || review === "" || /[\r\n]/.test(review)) {
+  throw new Error(`review must be one trimmed line of 1-${limit} characters (got ${chars})`);
 }
 
 const dir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
